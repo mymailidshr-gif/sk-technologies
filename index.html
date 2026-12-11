@@ -4,511 +4,812 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SK Technologies | Your Technology Partner</title>
-<meta name="description" content="SK Technologies - IT infrastructure, laptop support, server administration, networking and IT solutions in Bengaluru.">
+
+<title>SK Technologies | IT Solutions & Infrastructure</title>
+<meta name="description" content="SK Technologies provides professional IT support, laptop and desktop services, Windows Server administration, networking, cybersecurity and IT AMC in Bengaluru.">
+<meta name="theme-color" content="#071f3b">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --navy: #082747;
+  --blue: #087fc3;
+  --light-blue: #eaf5fc;
+  --text: #25364a;
+  --muted: #68798b;
+  --white: #ffffff;
+  --border: #e3eaf0;
 }
-html { scroll-behavior: smooth; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #242424;
-  line-height: 1.6;
-  background: #fff;
+  color:var(--text);
+  background:white;
+  line-height:1.65;
 }
-a { text-decoration: none; color: inherit; }
+a { text-decoration:none; color:inherit; }
+button { font:inherit; }
+.container { width:88%; max-width:1240px; margin:auto; }
 
-.topbar {
-  background: #092d4d;
-  color: white;
-  text-align: center;
-  padding: 7px;
-  font-size: 12px;
-  letter-spacing: 1px;
+/* ICONS */
+.icon {
+  width:22px;
+  height:22px;
+  display:inline-block;
+  flex-shrink:0;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
+
+/* TOP BAR */
+.topbar {
+  background:#061a30;
+  color:#d9e8f5;
+  font-size:12px;
+  letter-spacing:1px;
+  text-align:center;
+  padding:7px 12px;
+}
+
+/* HEADER */
 header {
-  height: 76px;
-  padding: 0 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: white;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  height:78px;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 3px 16px rgba(10,40,70,.07);
 }
 .logo {
-  font-size: 25px;
-  font-weight: 800;
-  color: #073b67;
-  letter-spacing: .5px;
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:-.7px;
+  color:var(--navy);
+  white-space:nowrap;
 }
-.logo span { color: #168bd2; }
+.logo span { color:var(--blue); }
 nav {
-  display: flex;
-  align-items: center;
-  gap: 28px;
+  display:flex;
+  align-items:center;
+  gap:27px;
 }
 nav a {
-  font-size: 14px;
-  font-weight: 600;
-  color: #333;
+  font-size:14px;
+  font-weight:600;
+  transition:.2s;
 }
-nav a:hover { color: #087fc2; }
-.nav-contact {
-  background: #087fc2;
-  color: white;
-  padding: 11px 19px;
-  border-radius: 4px;
+nav a:hover { color:var(--blue); }
+.nav-cta {
+  background:var(--blue);
+  color:white;
+  padding:11px 19px;
+  border-radius:4px;
 }
+.nav-cta:hover { background:var(--navy); color:white; }
 .menu-btn {
-  display: none;
-  background: none;
-  border: 0;
-  font-size: 27px;
-  cursor: pointer;
+  display:none;
+  border:0;
+  background:transparent;
+  color:var(--navy);
+  cursor:pointer;
 }
 
-/* HERO SLIDESHOW */
+/* HERO */
 .hero {
-  position: relative;
-  min-height: 540px;
-  height: 70vh;
-  max-height: 700px;
-  overflow: hidden;
-  background: #092d4d;
-  color: white;
+  min-height:570px;
+  height:72vh;
+  max-height:720px;
+  position:relative;
+  overflow:hidden;
+  background:var(--navy);
+  color:white;
 }
-.slide-image {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 0;
-  transition: opacity 1s ease;
+.slide {
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  transition:opacity 1.1s ease;
 }
-.slide-image.active { opacity: 1; }
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg,
-    rgba(4,25,48,.91) 0%,
-    rgba(4,35,65,.75) 52%,
-    rgba(4,35,65,.15) 100%);
+.slide.active { opacity:1; }
+.hero-shade {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,
+    rgba(4,24,46,.94) 0%,
+    rgba(4,32,60,.78) 53%,
+    rgba(4,32,60,.22) 100%);
 }
 .hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 750px;
-  padding: 115px 8% 80px;
+  position:relative;
+  z-index:2;
+  padding:125px 8% 90px;
+  max-width:850px;
 }
 .eyebrow {
-  color: #77d3ff;
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
+  color:#80d5ff;
+  text-transform:uppercase;
+  letter-spacing:2.2px;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:17px;
 }
 .hero h1 {
-  font-size: clamp(36px, 5vw, 60px);
-  line-height: 1.12;
-  margin-bottom: 22px;
+  font-size:clamp(38px,5.3vw,65px);
+  line-height:1.1;
+  letter-spacing:-1.5px;
+  margin-bottom:22px;
 }
-.hero p {
-  font-size: 18px;
-  color: #e1edf6;
-  max-width: 600px;
-  margin-bottom: 30px;
+.hero-content p {
+  color:#e0ebf5;
+  font-size:18px;
+  max-width:610px;
+  margin-bottom:30px;
 }
-.primary-btn {
-  display: inline-block;
-  background: #168bd2;
-  color: white;
-  padding: 14px 25px;
-  font-weight: 700;
-  border-radius: 4px;
-  margin-right: 10px;
-  transition: .2s;
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:13px 23px;
+  background:var(--blue);
+  color:white;
+  font-size:14px;
+  font-weight:700;
+  border-radius:4px;
+  transition:.25s;
+  border:1px solid var(--blue);
 }
-.primary-btn:hover { background: #006eaa; }
-.secondary-btn {
-  display: inline-block;
-  border: 1px solid white;
-  color: white;
-  padding: 13px 24px;
-  border-radius: 4px;
+.btn:hover {
+  background:#06659b;
+  border-color:#06659b;
+  transform:translateY(-2px);
 }
-.slide-controls {
-  position: absolute;
-  z-index: 3;
-  bottom: 28px;
-  left: 8%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.btn-outline {
+  background:transparent;
+  border-color:rgba(255,255,255,.8);
+  margin-left:9px;
 }
-.slide-controls button {
-  width: 38px;
-  height: 38px;
-  border: 1px solid white;
-  border-radius: 50%;
-  background: rgba(0,0,0,.25);
-  color: white;
-  cursor: pointer;
-  font-size: 18px;
+.btn-outline:hover { background:white; color:var(--navy); }
+.slider-controls {
+  position:absolute;
+  z-index:4;
+  bottom:30px;
+  left:8%;
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
-.dots { display: flex; gap: 8px; }
+.slider-controls button {
+  width:38px;
+  height:38px;
+  border:1px solid rgba(255,255,255,.75);
+  color:white;
+  background:rgba(0,0,0,.2);
+  border-radius:50%;
+  cursor:pointer;
+  font-size:20px;
+}
+.slider-controls button:hover { background:var(--blue); }
+.dots { display:flex; gap:8px; }
 .dots button {
-  width: 10px;
-  height: 10px;
-  border: 0;
-  border-radius: 50%;
-  background: #aabaca;
-  cursor: pointer;
+  width:9px;
+  height:9px;
+  border:0;
+  border-radius:50%;
+  background:#9cabb9;
+  cursor:pointer;
 }
-.dots button.active { background: white; }
+.dots button.active { background:white; width:24px; border-radius:8px; }
 
-/* COMMON SECTIONS */
-section { padding: 75px 8%; }
+/* INTRO STRIP */
+.intro-strip {
+  background:#f3f8fc;
+  border-bottom:1px solid var(--border);
+}
+.intro-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  padding:25px 0;
+  gap:20px;
+}
+.intro-item {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  color:var(--navy);
+  font-weight:650;
+  font-size:14px;
+}
+.intro-item .icon { color:var(--blue); width:25px; height:25px; }
+
+/* COMMON SECTION */
+section { padding:82px 0; }
 .section-label {
-  color: #087fc2;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 12px;
-  font-weight: 800;
-  text-align: center;
+  color:var(--blue);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  text-align:center;
 }
 .section-title {
-  text-align: center;
-  font-size: 34px;
-  color: #143553;
-  margin: 8px 0 14px;
+  text-align:center;
+  color:var(--navy);
+  font-size:36px;
+  letter-spacing:-.7px;
+  line-height:1.25;
+  margin:10px 0 14px;
 }
-.section-intro {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 40px;
-  color: #66717c;
+.section-desc {
+  color:var(--muted);
+  max-width:680px;
+  text-align:center;
+  margin:0 auto 42px;
+  font-size:15px;
 }
 
 /* SERVICES */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
 }
 .service-card {
-  padding: 30px 25px;
-  border: 1px solid #e5ebf0;
-  border-radius: 7px;
-  transition: .25s;
-  background: white;
+  border:1px solid var(--border);
+  padding:30px 26px;
+  border-radius:7px;
+  background:white;
+  transition:.25s;
 }
 .service-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(20,65,100,.1);
-  border-color: #b4d9f0;
+  transform:translateY(-5px);
+  border-color:#a8d6f1;
+  box-shadow:0 15px 35px rgba(12,62,100,.09);
 }
 .service-icon {
-  font-size: 32px;
-  margin-bottom: 14px;
+  width:52px;
+  height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--light-blue);
+  color:var(--blue);
+  border-radius:9px;
+  margin-bottom:20px;
 }
+.service-icon .icon { width:27px; height:27px; }
 .service-card h3 {
-  color: #143d5c;
-  margin-bottom: 10px;
-  font-size: 19px;
+  font-size:19px;
+  color:var(--navy);
+  margin-bottom:9px;
 }
 .service-card p {
-  color: #66717c;
-  font-size: 14px;
+  color:var(--muted);
+  font-size:14px;
+}
+.learn-link {
+  display:inline-flex;
+  gap:7px;
+  align-items:center;
+  color:var(--blue);
+  font-size:13px;
+  font-weight:700;
+  margin-top:17px;
 }
 
-/* BUSINESS SOLUTIONS */
-.solutions {
-  background: #f1f6fa;
-}
+/* SOLUTIONS */
+.solutions { background:#f2f7fb; }
 .solution-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-  align-items: center;
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:55px;
+  align-items:center;
 }
-.solution-layout img {
-  width: 100%;
-  border-radius: 8px;
-  min-height: 300px;
-  object-fit: cover;
+.solution-image {
+  width:100%;
+  height:410px;
+  object-fit:cover;
+  border-radius:8px;
 }
+.left-label { text-align:left; }
 .solution-text h2 {
-  color: #143553;
-  font-size: 34px;
-  line-height: 1.2;
-  margin: 10px 0 18px;
+  font-size:36px;
+  color:var(--navy);
+  line-height:1.2;
+  letter-spacing:-.8px;
+  margin:12px 0 18px;
 }
-.solution-text p { color: #64717e; margin-bottom: 20px; }
-.solution-list { list-style: none; }
-.solution-list li { margin: 12px 0; color: #34495b; }
-.solution-list li::before {
-  content: "✓";
-  color: #0788c9;
-  font-weight: bold;
-  margin-right: 12px;
+.solution-text p {
+  color:var(--muted);
+  margin-bottom:20px;
 }
+.solution-list { list-style:none; margin-bottom:26px; }
+.solution-list li {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:12px 0;
+  color:#334c62;
+  font-size:14px;
+}
+.check-icon { color:#0789c8; width:19px; height:19px; }
 
 /* ABOUT */
-.about {
-  text-align: center;
-  max-width: 900px;
-  margin: auto;
+.about-content {
+  max-width:850px;
+  text-align:center;
+  margin:auto;
 }
-.about p { color: #66717c; margin-top: 18px; }
+.about-content p {
+  color:var(--muted);
+  margin-top:18px;
+  font-size:16px;
+}
 
 /* CONTACT */
 .contact-section {
-  background: #0b3456;
-  color: white;
-  text-align: center;
+  background:linear-gradient(120deg,#082747,#0b4774);
+  color:white;
+  text-align:center;
 }
-.contact-section .section-title { color: white; }
-.contact-section p { color: #d4e2ed; margin: 12px 0; }
-.contact-details {
-  display: flex;
-  justify-content: center;
-  gap: 35px;
-  flex-wrap: wrap;
-  margin: 25px 0;
+.contact-section .section-title { color:white; }
+.contact-section .section-desc { color:#d1e1ee; margin-bottom:34px; }
+.contact-cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin:0 auto 32px;
+  max-width:1000px;
+}
+.contact-card {
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:7px;
+  padding:23px 14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+  color:white;
+  transition:.2s;
+  overflow-wrap:anywhere;
+}
+.contact-card:hover {
+  background:rgba(255,255,255,.16);
+  transform:translateY(-3px);
+}
+.contact-card .icon {
+  color:#83d8ff;
+  width:28px;
+  height:28px;
+}
+.contact-card strong { font-size:14px; }
+.contact-card span { color:#d8e8f4; font-size:13px; }
+.whatsapp-btn {
+  background:#168d70;
+  border-color:#168d70;
+}
+.whatsapp-btn:hover {
+  background:#08785c;
+  border-color:#08785c;
 }
 
 /* FOOTER */
 footer {
-  background: #071e33;
-  color: #c4d2df;
-  padding: 35px 8%;
+  background:#061b30;
+  color:#d2dfeb;
+  padding:44px 0 20px;
 }
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 25px;
-  flex-wrap: wrap;
+.footer-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  gap:35px;
 }
-footer h3 { color: white; margin-bottom: 10px; }
-footer a { margin-right: 15px; font-size: 13px; }
-.copyright {
-  border-top: 1px solid #294156;
-  margin-top: 25px;
-  padding-top: 18px;
-  text-align: center;
-  font-size: 12px;
+footer h3 { color:white; margin-bottom:14px; font-size:17px; }
+footer p, footer a { color:#b8c8d6; font-size:13px; }
+footer a { display:block; margin:8px 0; }
+footer a:hover { color:#80d5ff; }
+.footer-brand { font-size:22px; color:white; font-weight:800; }
+.footer-brand span { color:#48b7ee; }
+.footer-bottom {
+  border-top:1px solid #254057;
+  margin-top:30px;
+  padding-top:18px;
+  text-align:center;
+  color:#9eafbd;
+  font-size:12px;
 }
 
-@media(max-width: 850px) {
-  nav { gap: 14px; }
-  .services-grid { grid-template-columns: repeat(2,1fr); }
+/* FLOATING WHATSAPP */
+.whatsapp-float {
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  z-index:90;
+  width:55px;
+  height:55px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#168d70;
+  color:white;
+  border-radius:50%;
+  box-shadow:0 5px 20px rgba(0,0,0,.2);
+  transition:.2s;
 }
-@media(max-width: 650px) {
-  header { height: 66px; }
-  .menu-btn { display: block; color: #123b5c; }
+.whatsapp-float:hover { transform:scale(1.08); }
+.whatsapp-float .icon { width:27px; height:27px; }
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+  nav { gap:15px; }
+  .service-grid { grid-template-columns:repeat(2,1fr); }
+  .solution-layout { gap:30px; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:680px) {
+  header { height:68px; padding:0 6%; }
+  .logo { font-size:20px; }
+  .menu-btn { display:block; }
   nav {
-    display: none;
-    position: absolute;
-    top: 66px;
-    left: 0;
-    right: 0;
-    padding: 22px;
-    background: white;
-    flex-direction: column;
-    align-items: flex-start;
-    box-shadow: 0 8px 15px rgba(0,0,0,.1);
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    background:white;
+    padding:20px 6%;
+    flex-direction:column;
+    align-items:flex-start;
+    box-shadow:0 10px 18px rgba(0,0,0,.1);
   }
-  nav.open { display: flex; }
-  .hero { height: 590px; min-height: 590px; }
-  .hero-content { padding: 100px 7% 80px; }
-  .hero p { font-size: 16px; }
-  .services-grid { grid-template-columns: 1fr; }
-  .solution-layout { grid-template-columns: 1fr; }
-  section { padding: 55px 7%; }
-  .section-title { font-size: 28px; }
-  .contact-details { flex-direction: column; gap: 10px; }
+  nav.open { display:flex; }
+  .hero { height:600px; min-height:600px; }
+  .hero-content { padding:105px 7% 90px; }
+  .hero h1 { font-size:39px; }
+  .hero-content p { font-size:16px; }
+  .intro-grid { grid-template-columns:1fr; gap:16px; }
+  .intro-item { justify-content:flex-start; }
+  section { padding:62px 0; }
+  .section-title { font-size:29px; }
+  .service-grid { grid-template-columns:1fr; }
+  .solution-layout { grid-template-columns:1fr; }
+  .solution-image { height:260px; }
+  .solution-text h2 { font-size:29px; }
+  .contact-cards { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr; }
+  .btn-outline { margin:12px 0 0; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- SVG ICON DEFINITIONS -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-mail" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="14" rx="2"/>
+    <path d="m3 7 9 6 9-6"/>
+  </symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24">
+    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.8L7.7 9.6a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.8-.6l2.8.5a2 2 0 0 1 1.7 2z"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24">
+    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/>
+    <circle cx="12" cy="10" r="2.5"/>
+  </symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24">
+    <rect x="4" y="4" width="16" height="12" rx="1.5"/>
+    <path d="M2 20h20l-2-4H4z"/>
+  </symbol>
+  <symbol id="i-server" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="8" rx="2"/>
+    <rect x="3" y="13" width="18" height="8" rx="2"/>
+    <path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/>
+  </symbol>
+  <symbol id="i-network" viewBox="0 0 24 24">
+    <rect x="8" y="2" width="8" height="6" rx="1"/>
+    <rect x="2" y="16" width="8" height="6" rx="1"/>
+    <rect x="14" y="16" width="8" height="6" rx="1"/>
+    <path d="M12 8v4M6 16v-4h12v4"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24">
+    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+    <path d="m9 12 2 2 4-4"/>
+  </symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24">
+    <path d="M20 16.5a4.5 4.5 0 0 0-.8-8.9A7 7 0 0 0 5.7 9 4 4 0 0 0 6 17h14"/>
+    <path d="M12 12v8m-3-3 3 3 3-3"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="m5 12 4 4L19 6"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M5 12h14m-6-6 6 6-6 6"/>
+  </symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24">
+    <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8z"/>
+    <path d="M8.5 8.2c.3-.6.6-.6 1-.6h.5c.2 0 .4.1.5.4l.8 1.9c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .6.6 1.1 1.5 1.9 2.6 2.4.2.1.4.1.6-.1l.8-1c.2-.2.4-.3.7-.2l1.8.9c.3.1.4.3.4.5 0 .5-.2 1.2-.7 1.6-.5.5-1.2.7-2 .6-1.1-.2-2.4-.7-3.8-1.9-1.2-1.1-2-2.4-2.3-3.4-.3-1 .1-2.5.8-3.1z"/>
+  </symbol>
+</svg>
+
 <div class="topbar">
-  SK TECHNOLOGIES | YOUR TECHNOLOGY PARTNER | BENGALURU
+  PROFESSIONAL IT SERVICES &nbsp; | &nbsp; BENGALURU, KARNATAKA
 </div>
 
 <header>
-  <a href="#home" class="logo">SK <span>TECHNOLOGIES</span></a>
-  <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  <a class="logo" href="#home">SK <span>TECHNOLOGIES</span></a>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation">
+    <svg class="icon"><use href="#i-network"/></svg>
+  </button>
   <nav id="nav">
     <a href="#home" onclick="closeMenu()">Home</a>
     <a href="#services" onclick="closeMenu()">Services</a>
     <a href="#solutions" onclick="closeMenu()">Solutions</a>
-    <a href="#about" onclick="closeMenu()">About</a>
-    <a href="#contact" class="nav-contact" onclick="closeMenu()">Contact Us</a>
+    <a href="#about" onclick="closeMenu()">About Us</a>
+    <a href="#contact" class="nav-cta" onclick="closeMenu()">Contact Us</a>
   </nav>
 </header>
 
 <!-- HERO SLIDESHOW -->
 <div class="hero" id="home">
-
-  <div class="slide-image active"
-  style="background-image:url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=2000&q=85')"></div>
-
-  <div class="slide-image"
-  style="background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2000&q=85')"></div>
-
-  <div class="slide-image"
-  style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=85')"></div>
-
-  <div class="slide-image"
-  style="background-image:url('https://images.unsplash.com/photo-1551703599-6b3e8379aa8f?auto=format&fit=crop&w=2000&q=85')"></div>
-
-  <div class="hero-overlay"></div>
+  <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=2000&q=85')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2000&q=85')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=85')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1551703599-6b3e8379aa8f?auto=format&fit=crop&w=2000&q=85')"></div>
+  <div class="hero-shade"></div>
 
   <div class="hero-content">
-    <div class="eyebrow" id="slide-eyebrow">Technology made simple</div>
-    <h1 id="slide-title">Technology that moves your business forward.</h1>
-    <p id="slide-description">
+    <div class="eyebrow" id="hero-eyebrow">Technology made simple</div>
+    <h1 id="hero-title">Technology that moves your business forward.</h1>
+    <p id="hero-description">
       Reliable IT solutions, infrastructure and support for modern businesses.
     </p>
-    <a href="#services" class="primary-btn">Explore Our Services</a>
-    <a href="#contact" class="secondary-btn">Get in Touch</a>
+    <a class="btn" href="#services">
+      Explore Our Services
+      <svg class="icon"><use href="#i-arrow"/></svg>
+    </a>
+    <a class="btn btn-outline" href="#contact">Talk to Us</a>
   </div>
 
-  <div class="slide-controls">
+  <div class="slider-controls">
     <button onclick="changeSlide(-1)" aria-label="Previous slide">‹</button>
     <div class="dots" id="dots"></div>
     <button onclick="changeSlide(1)" aria-label="Next slide">›</button>
   </div>
 </div>
 
+<!-- INTRO -->
+<div class="intro-strip">
+  <div class="container intro-grid">
+    <div class="intro-item">
+      <svg class="icon"><use href="#i-laptop"/></svg>
+      Computer & IT Support
+    </div>
+    <div class="intro-item">
+      <svg class="icon"><use href="#i-server"/></svg>
+      Business Infrastructure
+    </div>
+    <div class="intro-item">
+      <svg class="icon"><use href="#i-shield"/></svg>
+      Security & Data Protection
+    </div>
+  </div>
+</div>
+
 <!-- SERVICES -->
 <section id="services">
-  <div class="section-label">What we do</div>
-  <h2 class="section-title">Our IT Services</h2>
-  <p class="section-intro">
-    Practical technology services to keep your computers, systems and business running smoothly.
-  </p>
+  <div class="container">
+    <div class="section-label">What we offer</div>
+    <h2 class="section-title">Our IT Services</h2>
+    <p class="section-desc">
+      Technology services and support designed to help businesses
+      maintain reliable, secure and efficient IT environments.
+    </p>
 
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="service-icon">💻</div>
-      <h3>Laptop & Desktop Support</h3>
-      <p>Computer installation, troubleshooting, upgrades, maintenance and repair assistance.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-icon">🖥️</div>
-      <h3>Server Administration</h3>
-      <p>Windows Server, Active Directory, Group Policy and file server administration.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-icon">🌐</div>
-      <h3>Networking & Firewall</h3>
-      <p>Network setup, connectivity troubleshooting, firewall and infrastructure support.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-icon">🏢</div>
-      <h3>IT AMC Support</h3>
-      <p>Planned IT maintenance and technical support for offices and businesses.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-icon">🔐</div>
-      <h3>IT Security</h3>
-      <p>Endpoint protection, security configuration and IT security assistance.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-icon">☁️</div>
-      <h3>Backup & Recovery</h3>
-      <p>Backup monitoring, data protection and recovery support for business systems.</p>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg class="icon"><use href="#i-laptop"/></svg>
+        </div>
+        <h3>Laptop & Desktop Support</h3>
+        <p>Computer installation, troubleshooting, upgrades, maintenance and repair assistance.</p>
+        <a class="learn-link" href="#contact">Enquire now <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg class="icon"><use href="#i-server"/></svg>
+        </div>
+        <h3>Server Administration</h3>
+        <p>Windows Server, Active Directory, Group Policy and file server administration.</p>
+        <a class="learn-link" href="#contact">Enquire now <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg class="icon"><use href="#i-network"/></svg>
+        </div>
+        <h3>Networking & Firewall</h3>
+        <p>Network setup, connectivity troubleshooting, firewall and infrastructure support.</p>
+        <a class="learn-link" href="#contact">Enquire now <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg class="icon"><use href="#i-shield"/></svg>
+        </div>
+        <h3>IT Security</h3>
+        <p>Endpoint protection, security configuration and IT security assistance.</p>
+        <a class="learn-link" href="#contact">Enquire now <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg class="icon"><use href="#i-cloud"/></svg>
+        </div>
+        <h3>Backup & Recovery</h3>
+        <p>Backup monitoring, data protection and recovery support for business systems.</p>
+        <a class="learn-link" href="#contact">Enquire now <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg class="icon"><use href="#i-check"/></svg>
+        </div>
+        <h3>IT AMC & Maintenance</h3>
+        <p>Planned IT maintenance, regular system checks and technical support for businesses.</p>
+        <a class="learn-link" href="#contact">Enquire now <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- SOLUTIONS -->
 <section class="solutions" id="solutions">
-  <div class="solution-layout">
+  <div class="container solution-layout">
     <img
+      class="solution-image"
       src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=85"
-      alt="Technology and IT security infrastructure"
+      alt="Modern IT security and technology infrastructure"
       loading="lazy">
+
     <div class="solution-text">
-      <div class="section-label" style="text-align:left">Business technology</div>
+      <div class="section-label left-label">Business technology</div>
       <h2>Reliable IT infrastructure for a connected world.</h2>
       <p>
         From everyday computer support to business IT infrastructure,
-        SK Technologies helps organizations build dependable technology environments.
+        SK Technologies helps businesses maintain dependable technology environments.
       </p>
+
       <ul class="solution-list">
-        <li>Business IT infrastructure support</li>
-        <li>Windows Server and user management</li>
-        <li>Network and security assistance</li>
-        <li>Data backup and maintenance</li>
+        <li><svg class="icon check-icon"><use href="#i-check"/></svg> Windows Server and user management</li>
+        <li><svg class="icon check-icon"><use href="#i-check"/></svg> Active Directory and Group Policy</li>
+        <li><svg class="icon check-icon"><use href="#i-check"/></svg> Network and firewall assistance</li>
+        <li><svg class="icon check-icon"><use href="#i-check"/></svg> Backup and data protection support</li>
+        <li><svg class="icon check-icon"><use href="#i-check"/></svg> Business IT maintenance and support</li>
       </ul>
-      <br>
-      <a href="#contact" class="primary-btn">Talk to Our Team</a>
+
+      <a href="#contact" class="btn">
+        Discuss Your IT Requirements
+        <svg class="icon"><use href="#i-arrow"/></svg>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="about">
+  <div class="container about-content">
     <div class="section-label">Who we are</div>
     <h2 class="section-title">About SK Technologies</h2>
     <p>
       SK Technologies provides IT support and technology solutions
       for businesses and individuals in Bengaluru, Karnataka.
-      Our focus is on dependable service, secure IT infrastructure
-      and practical technical support.
+      Our focus is on dependable service, secure IT infrastructure,
+      practical technical support and long-term business relationships.
     </p>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section class="contact-section" id="contact">
-  <div class="section-label" style="color:#8ed8ff">Let's connect</div>
-  <h2 class="section-title">How can we help your business?</h2>
-  <p>Connect with SK Technologies for IT support and technology solutions.</p>
-  <div class="contact-details">
-    <div>📍 Bengaluru, Karnataka, India</div>
-    <div>✉️ Email: itsarathkumar7@gmail.com</div>
-    <div>☎️ Phone: +91 97901 21377</div>
+  <div class="container">
+    <div class="section-label" style="color:#91d9ff">Let's connect</div>
+    <h2 class="section-title">Let's make technology work for you.</h2>
+    <p class="section-desc">
+      Have an IT requirement or need technical support?
+      Contact SK Technologies. We would be happy to hear from you.
+    </p>
+
+    <div class="contact-cards">
+
+      <a class="contact-card" href="mailto:itsarathkumar7@gmail.com">
+        <svg class="icon"><use href="#i-mail"/></svg>
+        <strong>Email Us</strong>
+        <span>itsarathkumar7@gmail.com</span>
+      </a>
+
+      <a class="contact-card" href="tel:+919790121377">
+        <svg class="icon"><use href="#i-phone"/></svg>
+        <strong>Call Us</strong>
+        <span>+91 9790121377</span>
+      </a>
+
+      <a class="contact-card" href="https://www.google.com/maps/search/?api=1&query=Bengaluru%2C+Karnataka%2C+India" target="_blank" rel="noopener noreferrer">
+        <svg class="icon"><use href="#i-pin"/></svg>
+        <strong>Our Location</strong>
+        <span>Bengaluru, Karnataka, India</span>
+      </a>
+
+    </div>
+
+    <a class="btn whatsapp-btn"
+       href="https://wa.me/919790121377?text=Hello%20SK%20Technologies%2C%20I%20need%20IT%20support."
+       target="_blank" rel="noopener noreferrer">
+      <svg class="icon"><use href="#i-whatsapp"/></svg>
+      Chat on WhatsApp
+    </a>
   </div>
-  <a href="mailto:YOUR_EMAIL@example.com" class="primary-btn">Email Us</a>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-inner">
-    <div>
-      <h3>SK TECHNOLOGIES</h3>
-      <p>Your Technology Partner</p>
-      <p>Bengaluru, Karnataka</p>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-brand">SK <span>TECHNOLOGIES</span></div>
+        <p style="margin-top:10px">Your Technology Partner</p>
+        <p>Professional IT support and technology solutions in Bengaluru.</p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#services">Our Services</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+
+      <div>
+        <h3>Contact Information</h3>
+        <a href="mailto:itsarathkumar7@gmail.com">itsarathkumar7@gmail.com</a>
+        <a href="tel:+919790121377">+91 9790121377</a>
+        <a href="https://wa.me/919790121377" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+        <p>Bengaluru, Karnataka, India</p>
+      </div>
+
     </div>
-    <div>
-      <h3>Explore</h3>
-      <a href="#services">Services</a>
-      <a href="#solutions">Solutions</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+
+    <div class="footer-bottom">
+      © 2026 SK Technologies. All rights reserved. | Your Technology Partner
     </div>
-  </div>
-  <div class="copyright">
-    © 2026 SK Technologies. All rights reserved.
   </div>
 </footer>
 
+<!-- FLOATING WHATSAPP BUTTON -->
+<a class="whatsapp-float"
+   href="https://wa.me/919790121377?text=Hello%20SK%20Technologies"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat with SK Technologies on WhatsApp">
+  <svg class="icon"><use href="#i-whatsapp"/></svg>
+</a>
+
 <script>
-const slides = [
+const slideData = [
   {
     eyebrow: "Technology made simple",
     title: "Technology that moves your business forward.",
@@ -531,48 +832,51 @@ const slides = [
   }
 ];
 
-let currentSlide = 0;
-let slideTimer;
+let current = 0;
+let timer;
 
-const images = document.querySelectorAll(".slide-image");
-const dotsContainer = document.getElementById("dots");
+const slideElements = document.querySelectorAll(".slide");
+const dotsElement = document.getElementById("dots");
 
-slides.forEach((slide, index) => {
+slideData.forEach((item, index) => {
   const dot = document.createElement("button");
-  dot.setAttribute("aria-label", "Go to slide " + (index + 1));
-  dot.addEventListener("click", () => showSlide(index));
-  dotsContainer.appendChild(dot);
+  dot.setAttribute("aria-label", "Show slide " + (index + 1));
+  dot.addEventListener("click", () => {
+    showSlide(index);
+    restartTimer();
+  });
+  dotsElement.appendChild(dot);
 });
 
 function showSlide(index) {
-  currentSlide = (index + slides.length) % slides.length;
+  current = (index + slideData.length) % slideData.length;
 
-  images.forEach((image, i) => {
-    image.classList.toggle("active", i === currentSlide);
+  slideElements.forEach((slide, i) => {
+    slide.classList.toggle("active", i === current);
   });
 
   document.querySelectorAll(".dots button").forEach((dot, i) => {
-    dot.classList.toggle("active", i === currentSlide);
+    dot.classList.toggle("active", i === current);
   });
 
-  document.getElementById("slide-eyebrow").textContent =
-    slides[currentSlide].eyebrow;
-  document.getElementById("slide-title").textContent =
-    slides[currentSlide].title;
-  document.getElementById("slide-description").textContent =
-    slides[currentSlide].description;
+  document.getElementById("hero-eyebrow").textContent =
+    slideData[current].eyebrow;
+
+  document.getElementById("hero-title").textContent =
+    slideData[current].title;
+
+  document.getElementById("hero-description").textContent =
+    slideData[current].description;
 }
 
 function changeSlide(direction) {
-  showSlide(currentSlide + direction);
+  showSlide(current + direction);
   restartTimer();
 }
 
 function restartTimer() {
-  clearInterval(slideTimer);
-  slideTimer = setInterval(() => {
-    showSlide(currentSlide + 1);
-  }, 5000);
+  clearInterval(timer);
+  timer = setInterval(() => showSlide(current + 1), 5000);
 }
 
 function toggleMenu() {
